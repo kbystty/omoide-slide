@@ -29,16 +29,22 @@
     -webkit-user-select: none; user-select: none; -webkit-touch-callout: none;
     touch-action: manipulation; overscroll-behavior: none;
   }
+  /* 設定を開いている間は、スライドを隠してページ全体を普通にスクロールさせる（iPadで確実に指で動かせるように） */
+  html.setting, html.setting body {
+    height: auto; min-height: 100%; overflow: auto; overflow-x: hidden;
+    touch-action: auto; overscroll-behavior: auto; background: #f6f1e7;
+  }
+  html.setting #show { display: none; }
   img { -webkit-user-drag: none; -webkit-touch-callout: none; pointer-events: none; }
 
   /* ---------- スライド画面 ---------- */
   #show {
-    position: fixed; inset: 0; display: flex; flex-direction: column;
+    position: fixed; top: 0; right: 0; bottom: 0; left: 0; width: 100%; height: 100%; display: flex; flex-direction: column;
     padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
   }
   #stage { position: relative; flex: 1 1 auto; min-height: 0; margin: 2vmin 2vmin 0; }
   #stage img {
-    position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain;
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: contain;
     opacity: 0; transition: opacity 0.9s ease;
   }
   #stage img.on { opacity: 1; }
@@ -95,12 +101,12 @@
 
   /* ---------- 設定画面（家族用） ---------- */
   #settings {
-    position: fixed; inset: 0; z-index: 10; display: none; overflow-y: auto; -webkit-overflow-scrolling: touch;
+    display: none; min-height: 100vh;
     background: #f6f1e7; color: var(--ink); font-size: 20px; line-height: 1.6;
     padding: calc(env(safe-area-inset-top) + 16px) calc(env(safe-area-inset-right) + 24px) calc(env(safe-area-inset-bottom) + 40px) calc(env(safe-area-inset-left) + 24px);
-    -webkit-user-select: text; user-select: text; touch-action: pan-y;
+    -webkit-user-select: text; user-select: text;
   }
-  body.setting #settings { display: block; }
+  html.setting #settings { display: block; }
   #settings .wrap { max-width: 860px; margin: 0 auto; }
   #settings h1 { font-size: 28px; margin: 8px 0 16px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
   #settings h2 { font-size: 21px; margin: 0 0 10px; }
@@ -121,7 +127,7 @@
   #progress { font-weight: 700; color: var(--accent); min-height: 1.6em; }
   #list { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 12px; margin-top: 12px; }
   #list figure { margin: 0; background: #faf6ee; border-radius: 10px; overflow: hidden; display: flex; flex-direction: column; }
-  #list img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: #ddd; }
+  #list img { width: 100%; height: 135px; object-fit: cover; background: #ddd; }
   #list figcaption { padding: 6px 8px; font-size: 15px; line-height: 1.4; flex: 1; white-space: pre-line; }
   #list figcaption small { display: block; color: #8a7b6d; font-size: 12px; word-break: break-all; }
   #list .del { margin: 0 8px 8px; min-height: 44px; font-size: 16px; padding: 8px; }

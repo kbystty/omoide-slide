@@ -4,7 +4,7 @@
  */
 'use strict';
 
-const VERSION = '2026-12-26';
+const VERSION = '2026-12-26b';
 const DB_NAME = 'omoide-slide';
 const STORE = 'slides';
 const PREF_KEY = 'omoide-slide-prefs';
@@ -255,15 +255,18 @@ document.addEventListener('gesturestart', (e) => e.preventDefault()); // ピン�
 /* ---------- 設定画面 ---------- */
 let idleTimer = null;
 function openSettings() {
+  document.documentElement.classList.add('setting');
   document.body.classList.add('setting');
   clearTimeout(autoTimer);
-  $('settings').scrollTop = 0;
+  window.scrollTo(0, 0);
   syncSegs();
   renderList();
   bumpIdle();
 }
 function closeSettings() {
+  document.documentElement.classList.remove('setting');
   document.body.classList.remove('setting');
+  window.scrollTo(0, 0);
   clearTimeout(idleTimer);
   revokeThumbs();
   show(true);
@@ -272,7 +275,8 @@ function bumpIdle() {
   clearTimeout(idleTimer);
   idleTimer = setTimeout(closeSettings, SETTINGS_IDLE_MS); // 開いたまま放置されたらスライドに戻る
 }
-['pointerdown', 'scroll', 'keydown'].forEach((ev) => $('settings').addEventListener(ev, bumpIdle, true));
+['pointerdown', 'keydown'].forEach((ev) => $('settings').addEventListener(ev, bumpIdle, true));
+window.addEventListener('scroll', () => { if (document.body.classList.contains('setting')) bumpIdle(); }, { passive: true });
 document.querySelectorAll('[data-close]').forEach((b) => b.addEventListener('click', closeSettings));
 
 function seg(id, key, conv) {
