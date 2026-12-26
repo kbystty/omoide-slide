@@ -4,7 +4,7 @@
  */
 'use strict';
 
-const VERSION = '2026-12-26d';
+const VERSION = '2026-12-26e';
 const DB_NAME = 'omoide-slide';
 const STORE = 'slides';
 const PREF_KEY = 'omoide-slide-prefs';
