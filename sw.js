@@ -1,6 +1,6 @@
 /* 一度開いたら通信なしでも動くように、アプリ本体（写真は含まない）を端末に保存する。
  * アプリを更新したら CACHE の日付を変える。 */
-const CACHE = 'omoide-slide-2026-12-26b';
+const CACHE = 'omoide-slide-2026-12-26c';
 const ASSETS = ['./', 'index.html', 'app.js', 'manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png'];
 
 self.addEventListener('install', (e) => {

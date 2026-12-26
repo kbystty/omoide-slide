@@ -4,7 +4,7 @@
  */
 'use strict';
 
-const VERSION = '2026-12-26b';
+const VERSION = '2026-12-26c';
 const DB_NAME = 'omoide-slide';
 const STORE = 'slides';
 const PREF_KEY = 'omoide-slide-prefs';
@@ -88,6 +88,7 @@ function loadViaImg(file) {
   });
 }
 async function decode(file) {
+  if (typeof createImageBitmap !== 'function') return loadViaImg(file); // iPadOS 14にはない
   try {
     const bmp = await createImageBitmap(file);
     return { src: bmp, w: bmp.width, h: bmp.height, done: () => bmp.close && bmp.close() };
